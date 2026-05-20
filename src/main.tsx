@@ -7,11 +7,16 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { theme } from "./theme";
 import { ThemeProvider, CssBaseline } from "@mui/material";
+import { createHashHistory } from "@tanstack/react-router";
 import "./index.css";
 
 const queryClient = new QueryClient();
-const router = createRouter({ routeTree });
 
+const hashHistory = createHashHistory();
+const router = createRouter({
+  routeTree,
+  history: hashHistory, // <-- THIS is what you were missing
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -21,5 +26,5 @@ createRoot(document.getElementById("root")!).render(
         <RouterProvider router={router} />
       </ThemeProvider>
     </QueryClientProvider>
-  </StrictMode>
+  </StrictMode>,
 );
