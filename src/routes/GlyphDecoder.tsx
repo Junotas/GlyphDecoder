@@ -5,7 +5,6 @@ import { decodeGlyphs, UniverseData } from "../utils/glyphDecoder";
 import GlyphDecoderHeader from "../components/glyph-decoder/GlyphDecoderHeader";
 import GalaxyNameInput from "../components/glyph-decoder/GalaxyNameInput"; // ← new
 import GlyphSequenceInput from "../components/glyph-decoder/GlyphSequenceInput";
-import ExampleGlyphButtons from "../components/glyph-decoder/ExampleGlyphButtons";
 import DecodeResult from "../components/glyph-decoder/DecodeResult";
 
 const GlyphDecoderPage = () => {
@@ -22,18 +21,6 @@ const GlyphDecoderPage = () => {
       setError("Invalid glyph sequence (must be 12 hex characters)");
       return;
     }
-    setResult(decoded);
-  };
-
-  const handleExampleClick = (glyph: string) => {
-    setGlyphInput(glyph);
-    const decoded = decodeGlyphs(glyph, realityIndex);
-    if (!decoded) {
-      setError("Invalid example");
-      setResult(null);
-      return;
-    }
-    setError(null);
     setResult(decoded);
   };
 
@@ -63,15 +50,9 @@ const GlyphDecoderPage = () => {
         <GlyphDecoderHeader />
 
         <Box sx={{ p: 4 }}>
-          <GalaxyNameInput
-            value={realityIndex}
-            onChange={setRealityIndex}
-          />
+          <GalaxyNameInput value={realityIndex} onChange={setRealityIndex} />
 
-          <GlyphSequenceInput
-            value={glyphInput}
-            onChange={setGlyphInput}
-          />
+          <GlyphSequenceInput value={glyphInput} onChange={setGlyphInput} />
 
           <Button
             fullWidth
@@ -81,8 +62,6 @@ const GlyphDecoderPage = () => {
           >
             Decode Glyphs
           </Button>
-
-          <ExampleGlyphButtons onSelect={handleExampleClick} />
 
           {error && (
             <Alert severity="error" sx={{ mb: 2 }}>

@@ -13,7 +13,6 @@ const GlyphSequenceInput = ({ value, onChange }: GlyphSequenceInputProps) => (
     onChange={(e) =>
       onChange(e.target.value.toUpperCase().replace(/[^0-9A-F]/g, ""))
     }
-    helperText="12 hexadecimal characters — layout: P·SSS·YY·ZZZ·XXX"
     sx={{ mb: 3 }}
     slotProps={{
       htmlInput: { style: { fontFamily: "monospace", letterSpacing: 2 } },
