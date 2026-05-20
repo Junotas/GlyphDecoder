@@ -8,6 +8,7 @@ import {
   Alert,
   Paper,
   Divider,
+  Link,
 } from "@mui/material";
 
 interface GalacticAddress {
@@ -72,6 +73,15 @@ const GlyphDecoder = () => {
   const [result, setResult] = useState<UniverseData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const handleRealityIndexChange = (value: string) => {
+    const num = Number(value);
+    if (value === "") {
+      setRealityIndex(0);
+    } else if (num >= 0 && num <= 255) {
+      setRealityIndex(num);
+    }
+  };
+
   const handleDecode = () => {
     setError(null);
     const decoded = decodeGlyphs(glyphInput, realityIndex);
@@ -132,14 +142,40 @@ const GlyphDecoder = () => {
 
         {/* CONTENT */}
         <Box sx={{ p: 4 }}>
-          <TextField
-            fullWidth
-            type="number"
-            label="Galaxy / Reality Index"
-            value={realityIndex}
-            onChange={(e) => setRealityIndex(Number(e.target.value))}
-            sx={{ mb: 3 }}
-          />
+          {/* GALAXY INDEX FIELD WITH CLEAR GUIDANCE */}
+          <Box sx={{ mb: 3 }}>
+            <TextField
+              fullWidth
+              type="number"
+              label="Galaxy / Reality Index"
+              value={realityIndex}
+              onChange={(e) => handleRealityIndexChange(e.target.value)}
+              helperText="Enter a number between 0 and 255.
+              This corresponds to the galaxy index in NMS (0 = Euclid, 1 = Hilbert, 2 = Calypso etc.)"
+              slotProps={{
+                htmlInput: {
+                  min: 0,
+                  max: 255,
+                },
+              }}
+            />
+            <Box
+              sx={{ mt: 1, display: "flex", alignItems: "center", gap: 0.5 }}
+            >
+              <Link
+                href="https://nomanssky.fandom.com/wiki/Galaxy_(Atlas)#Known_Positive_Galaxies"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="caption"
+                sx={{
+                  textDecoration: "none",
+                  "&:hover": { textDecoration: "underline" },
+                }}
+              >
+                Complete list of 256 known galaxies on NMS Wiki
+              </Link>
+            </Box>
+          </Box>
 
           <TextField
             fullWidth
@@ -152,8 +188,10 @@ const GlyphDecoder = () => {
             }
             helperText="12 hexadecimal characters — layout: P·SSS·YY·ZZZ·XXX"
             sx={{ mb: 3 }}
-            inputProps={{
-              style: { fontFamily: "monospace", letterSpacing: 2 },
+            slotProps={{
+              htmlInput: {
+                style: { fontFamily: "monospace", letterSpacing: 2 },
+              },
             }}
           />
 
