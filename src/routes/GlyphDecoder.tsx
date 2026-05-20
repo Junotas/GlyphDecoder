@@ -3,14 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Box, Paper, Button, Alert } from "@mui/material";
 import { decodeGlyphs, UniverseData } from "../utils/glyphDecoder";
 import GlyphDecoderHeader from "../components/glyph-decoder/GlyphDecoderHeader";
-import GalaxyIndexInput from "../components/glyph-decoder/GalaxyIndexInput";
+import GalaxyNameInput from "../components/glyph-decoder/GalaxyNameInput"; // ← new
 import GlyphSequenceInput from "../components/glyph-decoder/GlyphSequenceInput";
 import ExampleGlyphButtons from "../components/glyph-decoder/ExampleGlyphButtons";
 import DecodeResult from "../components/glyph-decoder/DecodeResult";
 
 const GlyphDecoderPage = () => {
   const [glyphInput, setGlyphInput] = useState("1079F9554C2E");
-  const [realityIndex, setRealityIndex] = useState(2);
+  const [realityIndex, setRealityIndex] = useState(2); // still numeric index (0–255)
   const [result, setResult] = useState<UniverseData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -63,7 +63,7 @@ const GlyphDecoderPage = () => {
         <GlyphDecoderHeader />
 
         <Box sx={{ p: 4 }}>
-          <GalaxyIndexInput
+          <GalaxyNameInput
             value={realityIndex}
             onChange={setRealityIndex}
           />
