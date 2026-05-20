@@ -1,86 +1,83 @@
-//fixes the error: "React is defined but never used" by importing React
 // @ts-expect-error: Unused variable
 import React, { useState } from "react";
-import reactLogo from "../assets/react.svg";
-import viteLogo from "/vite.svg";
 import { createFileRoute } from "@tanstack/react-router";
-import { Button, Typography, useTheme, Box } from "@mui/material";
+import { Typography, useTheme, Box, Paper, Link } from "@mui/material";
+import ExploreIcon from "@mui/icons-material/Explore";
 
 export const Route = createFileRoute("/about")({
   component: () => {
-    const [message, setMessage] = useState("We're just getting started!");
     const theme = useTheme();
-
-    const toggleMessage = () => {
-      setMessage((prevMessage) =>
-        prevMessage === "We're just getting started!"
-          ? "Stay tuned for more cool stuff!"
-          : "We're just getting started!"
-      );
-    };
 
     return (
       <Box
         className="flex flex-col justify-center items-center min-h-screen"
-        sx={{ backgroundColor: theme.palette.background.default }}
+        sx={{ backgroundColor: theme.palette.background.default, p: 3 }}
       >
-        <Typography
-          variant="h1"
-          align="center"
+        <Paper
+          elevation={3}
           sx={{
-            fontWeight: "bold",
-            color: theme.palette.text.primary,
-            marginBottom: theme.spacing(4),
+            maxWidth: 700,
+            width: "100%",
+            p: 5,
+            borderRadius: 4,
+            textAlign: "center",
           }}
         >
-          About Us
-        </Typography>
+          <ExploreIcon sx={{ fontSize: 64, color: "primary.main", mb: 2 }} />
 
-        <Box className="flex justify-center space-x-12 mb-8">
-          <img
-            src={viteLogo}
-            className="h-32 animate-spin-slow"
-            alt="Vite logo"
-          />
-          <img
-            src={reactLogo}
-            className="h-32 animate-pulse"
-            alt="React logo"
-          />
-        </Box>
+          <Typography
+            variant="h3"
+            sx={{
+              fontWeight: "bold",
+              color: theme.palette.text.primary,
+              mb: 2,
+            }}
+          >
+            Glyph → Universe Address
+          </Typography>
 
-        <Typography
-          variant="body1"
-          align="center"
-          sx={{
-            color: theme.palette.text.primary,
-            marginBottom: theme.spacing(4),
-            maxWidth: "600px",
-          }}
-        >
-          We’re two logos just hanging out, waiting for you to build something
-          cool with us!
-        </Typography>
+          <Typography
+            variant="h6"
+            sx={{
+              color: theme.palette.text.secondary,
+              mb: 4,
+            }}
+          >
+            Decode No Man's Sky portal glyphs to galactic coordinates
+          </Typography>
 
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={toggleMessage}
-          sx={{ fontWeight: "bold", marginBottom: theme.spacing(2) }}
-        >
-          Click for a Surprise!
-        </Button>
+          <Typography
+            variant="body1"
+            sx={{
+              color: theme.palette.text.primary,
+              mb: 4,
+              maxWidth: "600px",
+              mx: "auto",
+              lineHeight: 1.8,
+            }}
+          >
+            This tool decodes the 12-glyph sequences used by No Man's Sky
+            portals into full universe addresses. Enter any valid portal code
+            and instantly get the Voxel X/Y/Z coordinates, Solar System Index,
+            Planet Index, and Galaxy number.
+          </Typography>
 
-        <Typography
-          variant="h6"
-          align="center"
-          sx={{
-            color: theme.palette.text.primary,
-            marginTop: theme.spacing(2),
-          }}
-        >
-          {message}
-        </Typography>
+          <Typography
+            variant="body2"
+            sx={{
+              color: theme.palette.text.secondary,
+              mt: 3,
+            }}
+          >
+            <Link
+              href="https://nomanssky.fandom.com/wiki/Galaxy_(Atlas)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Nms galaxy list
+            </Link>
+          </Typography>
+        </Paper>
       </Box>
     );
   },
