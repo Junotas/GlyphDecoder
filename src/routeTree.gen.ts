@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as GlyphDecoderRouteImport } from './routes/GlyphDecoder'
-import { Route as IndexRouteImport } from './routes/index'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -23,38 +22,29 @@ const GlyphDecoderRoute = GlyphDecoderRouteImport.update({
   path: '/GlyphDecoder',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/GlyphDecoder': typeof GlyphDecoderRoute
   '/about': typeof AboutRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/GlyphDecoder': typeof GlyphDecoderRoute
   '/about': typeof AboutRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/GlyphDecoder': typeof GlyphDecoderRoute
   '/about': typeof AboutRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/GlyphDecoder' | '/about'
+  fullPaths: '/GlyphDecoder' | '/about'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/GlyphDecoder' | '/about'
-  id: '__root__' | '/' | '/GlyphDecoder' | '/about'
+  to: '/GlyphDecoder' | '/about'
+  id: '__root__' | '/GlyphDecoder' | '/about'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   GlyphDecoderRoute: typeof GlyphDecoderRoute
   AboutRoute: typeof AboutRoute
 }
@@ -75,18 +65,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlyphDecoderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   GlyphDecoderRoute: GlyphDecoderRoute,
   AboutRoute: AboutRoute,
 }

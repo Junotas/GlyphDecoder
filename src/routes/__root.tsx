@@ -5,8 +5,7 @@ import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 import { Home as HomeIcon, Info as InfoIcon } from "@mui/icons-material";
 import { useTheme } from "@mui/material";
 
-const baseLinkStyles =
-  "flex items-center space-x-2 hover:transition font-bold";
+const baseLinkStyles = "flex items-center space-x-2 hover:transition font-bold";
 
 export const Route = createRootRoute({
   component: () => {
@@ -22,7 +21,7 @@ export const Route = createRootRoute({
           }}
         >
           <Link
-            to="/"
+            to="/GlyphDecoder"
             activeProps={{}}
             className={baseLinkStyles}
             style={{
@@ -30,8 +29,7 @@ export const Route = createRootRoute({
               transition: "color 0.3s",
             }}
           >
-            <HomeIcon fontSize="small" />
-            <span>Home</span>
+            <span>Glyph Decoder</span>
           </Link>
           <Link
             to="/about"
