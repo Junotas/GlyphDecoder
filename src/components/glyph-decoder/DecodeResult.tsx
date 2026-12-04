@@ -9,7 +9,7 @@ const DecodeResult = ({ data }: DecodeResultProps) => (
   <Paper variant="outlined" sx={{ mt: 2, bgcolor: "background.default" }}>
     <Box sx={{ p: 2, display: "flex", justifyContent: "space-between" }}>
       <Typography variant="subtitle2" color="primary.main">
-        Universe Address
+        Universe Address!
       </Typography>
       <Button
         size="small"
